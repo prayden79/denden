@@ -7,7 +7,12 @@ TARGET_ID = 'tvg-id="2065"'
 TARGET_NAME = "trans 7"
 LOGO_URL = "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/TRANS7_logo.svg/512px-TRANS7_logo.svg.png"
 
-req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"})
+headers = {
+    "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
+    "Accept": "*/*",
+}
+
+req = urllib.request.Request(SOURCE_URL, headers=headers)
 with urllib.request.urlopen(req, timeout=30) as resp:
     lines = resp.read().decode("utf-8", errors="ignore").splitlines()
 
@@ -15,7 +20,7 @@ matched_url = ""
 channel_title = "Trans 7"
 
 for i in range(len(lines) - 1):
-    line = lines[i]
+    line = lines[i].strip()
     if not line.startswith("#EXTINF"):
         continue
     next_line = lines[i + 1].strip()
