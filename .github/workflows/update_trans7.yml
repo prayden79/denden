@@ -2,8 +2,6 @@ name: Update Trans 7 M3U
 
 on:
   schedule:
-
-  
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
