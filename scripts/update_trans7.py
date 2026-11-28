@@ -1,4 +1,3 @@
-
 import re
 import urllib.request
 
@@ -12,40 +11,52 @@ request = urllib.request.Request(
 )
 
 with urllib.request.urlopen(request, timeout=30) as response:
-    playlist = response.read().decode("utf-8", errors="replace")
+    playlist = response.read().decode(
+        "utf-8", errors="replace"
+    )
 
 lines = playlist.splitlines()
+
 channel_info = None
 channel_url = None
 
 for i, line in enumerate(lines):
     line = line.strip()
 
-    if line.startswith("#EXTINF:") and re.search(
+    if not line.startswith("#EXTINF:"):
+        continue
+
+    match = re.search(
         r'\btvg-id=["\']' + re.escape(TVG_ID) + r'["\']',
         line
-    ):
-        channel_info = line
+    )
 
-        for next_line in lines[i + 1:]:
-            next_line = next_line.strip()
+    if not match:
+        continue
 
-            if next_line.startswith(("http://", "https://")):
-                channel_url = next_line
-                break
+    channel_info = line
 
-            if next_line.startswith("#EXTINF:"):
-                break
+    for next_line in lines[i + 1:]:
+        next_line = next_line.strip()
 
-        if channel_url:
+        if next_line.startswith("#EXTINF:"):
             break
 
+        if next_line.startswith(("http://", "https://")):
+            channel_url = next_line
+            break
+
+    if channel_url:
+        break
+
 if not channel_info or not channel_url:
-    raise RuntimeError("tvg-id=2065 tidak ditemukan.")
+    raise RuntimeError(
+        "Channel tvg-id=2065 tidak ditemukan!"
+    )
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
     file.write("#EXTM3U\n")
     file.write(channel_info + "\n")
     file.write(channel_url + "\n")
 
-print("Playlist Trans7 berhasil diperbarui.")
+print("Trans7 berhasil diperbarui!")
