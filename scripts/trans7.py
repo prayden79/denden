@@ -1,3 +1,4 @@
+
 import re
 import urllib.request
 
@@ -25,7 +26,7 @@ for line in playlist.splitlines():
         break
 
 if not channel_url:
-    raise RuntimeError("Channel Trans7 ch=2728 tidak ditemukan.")
+    raise RuntimeError("Channel ch=2728 tidak ditemukan.")
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
     file.write("#EXTM3U\n")
